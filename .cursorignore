@@ -1,0 +1,7 @@
+build/
+.dart_tool/
+android/.gradle/
+ios/Pods/
+**/*.g.dart
+**/*.freezed.dart
+.env
