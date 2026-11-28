@@ -23,6 +23,11 @@ migrate_working_dir/
 # is commented out by default.
 #.vscode/
 
+# iOS/Xcode
+ios/Pods/
+ios/.symlinks/
+ios/Flutter/ephemeral/
+
 # Flutter/Dart/Pub related
 **/doc/api/
 **/ios/Flutter/.last_build_id
