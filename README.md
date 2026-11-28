@@ -1,8 +1,4 @@
-# Flutter框架
-
-EvernightSpark 的 Flutter 客户端工程，用于搭建 Android / iOS APP 的基础骨架。
-
-> 当前状态：Flutter 默认模板，工程可编译、可在模拟器/真机运行；业务页面、状态管理、网络层尚未接入。
+# APP模板
 
 ## 技术栈
 
@@ -15,9 +11,6 @@ EvernightSpark 的 Flutter 客户端工程，用于搭建 Android / iOS APP 的�
 | 状态管理 | 暂未引入，后续按业务选型 |
 | 网络层 | 暂未引入 |
 | 构建 | Flutter CLI + Android Gradle Plugin / Xcode |
-| 开发工具 | Cursor + Android Studio |
-| 版本控制 | Git / GitHub |
-| 包名 | `com.vaststarryriver.evernightspark` |
 
 Android 侧当前工具链：
 
