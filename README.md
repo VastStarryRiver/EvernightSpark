@@ -9,7 +9,8 @@ EvernightSpark/
 │   └── gradle/wrapper/       # Gradle 9.5.0
 ├── ios/                      # iOS 工程，显示名见 Runner/Info.plist
 ├── lib/
-│   └── main.dart             # 应用入口与首页
+│   ├── main.dart             # 应用入口
+│   └── network/              # HTTPS 与 TCP Socket
 ├── test/
 │   └── widget_test.dart
 ├── analysis_options.yaml     # flutter_lints，排除 build/android/ios
@@ -31,14 +32,10 @@ EvernightSpark/
 
 | 项 | 说明 |
 | --- | --- |
-| 运行时 | Flutter `3.50.1` stable（framework `ae9b586f34`） |
-| 语言 | Dart `3.14.0`（`pubspec.yaml` 约束 `sdk: ^3.14.0`） |
-| 目标平台 | Android、iOS。仓库里没有 Windows / Web / Linux / macOS 工程 |
-| UI | [`material_ui`](https://pub.dev/packages/material_ui) `^1.1.0`，当前锁定 `1.11.1`。入口从 `package:material_ui/material_ui.dart` 引入，主题用 `ColorScheme.fromSeed` |
-| 图标字体 | `cupertino_icons` `^1.0.8`（已声明，页面尚未使用） |
+| 目标平台 | Android、iOS |
 | 静态分析 | `flutter_lints` `^6.0.0` |
 | 状态管理 | 页面内 `StatefulWidget` + `setState` |
-| 网络 / 资源 | 无第三方网络库，无 `assets`、无自定义字体 |
+| 网络 / 资源 | 短连接是 HTTPS JSON，长连接是 TCP Socket，配置在 `lib/network/`。已配置 HTTPS 时，若服务器构建号更高，打开后只能去商店更新。无 `assets`、无自定义字体 |
 
 Android 构建参数：
 
@@ -52,19 +49,15 @@ Android 构建参数：
 | NDK | `28.2.13676358` |
 | Application ID | `com.vaststarryriver.evernightspark` |
 
-iOS 最低系统为 iOS `15.0`，Bundle ID 为 `com.vaststarryriver.evernightspark`。手机支持竖屏和横屏，iPad 额外支持倒置竖屏。
-
-本机 Android SDK 为 `36.0.0`。Device Manager 里的模拟器是 `Medium_Phone_API_37.0`。
+iOS 最低系统为 iOS `15.0`，Bundle ID 为 `com.vaststarryriver.evernightspark`。Android 和 iOS（含 iPad）都固定为正向竖屏。
 
 ## 环境
 
-用 Android Studio 打开工程根目录，安装 Flutter 插件，并使用它自带的 Android SDK 与 JDK。
-
-本机需要 Flutter `3.50.1` / Dart `3.14.0`，以及 Device Manager 中的模拟器 `Medium_Phone_API_37.0`（或一台开启 USB 调试的真机）。iOS 打包需要 macOS + Xcode，Windows 上只开发 Android。
+用 Android Studio 打开工程根目录，使用 Flutter `3.50.1`、Dart `3.14.0`，以及 Android SDK、JDK 和一台 Android 模拟器或真机。iOS 安装包在 macOS 上用 Xcode 打包。
 
 ## 安装包
 
-看效果时直接 Run 到模拟器即可，不必另打 APK。
+看效果时在 Android Studio 中选择设备后 Run。
 
 需要安装包时，在 Android Studio 里选 **Build → Flutter → Build APK**（上架用 **Build App Bundle**）。产物在：
 
@@ -73,6 +66,6 @@ build/app/outputs/flutter-apk/app-release.apk
 build/app/outputs/bundle/release/app-release.aab
 ```
 
-`android/app/build.gradle.kts` 已接好签名：存在 `android/key.properties` 时，release 使用其中的签名；没有该文件时，release 使用 debug 签名。`key.properties` 和 keystore 已在 `.gitignore` 中。
+release 在本地提供签名配置时使用该配置，否则使用 debug 签名。签名配置不进入 Git。
 
-iOS 安装包要在 macOS 上用 Xcode 打。Windows 可以改 `ios/` 里的配置，不能在本机打出 IPA。
+iOS 安装包在 macOS 上用 Xcode 打包。
