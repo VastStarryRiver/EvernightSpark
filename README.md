@@ -24,8 +24,7 @@ EvernightSpark/
 
 | 用途 | 当前值 |
 | --- | --- |
-| Android / 鸿蒙显示名 | `evernightspark` |
-| iOS 显示名 | `Evernightspark` |
+| 显示名 | `Evernightspark` |
 | 应用内首页标题 | 计算器 |
 | Dart 包名 | `evernightspark` |
 | 应用包名 | `com.vaststarryriver.evernightspark` |
