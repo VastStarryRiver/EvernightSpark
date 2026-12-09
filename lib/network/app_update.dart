@@ -5,6 +5,16 @@ import 'package:package_info_plus/package_info_plus.dart';
 import 'api_client.dart';
 import 'api_config.dart';
 
+String _platformName() {
+  if (Platform.isIOS) {
+    return 'ios';
+  }
+  if (Platform.operatingSystem == 'ohos') {
+    return 'ohos';
+  }
+  return 'android';
+}
+
 Future<String?> requiredStoreUrl() async {
   const config = ApiConfig();
   if (config.baseUrl.trim().isEmpty) {
@@ -15,7 +25,7 @@ Future<String?> requiredStoreUrl() async {
   try {
     final body = await ApiClient(config).get(
       '/app/version',
-      query: {'platform': Platform.isIOS ? 'ios' : 'android'},
+      query: {'platform': _platformName()},
     );
     if (body is! Map) {
       return null;

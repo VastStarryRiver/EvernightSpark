@@ -4,8 +4,8 @@
 # This file should be version controlled and should not be manually edited.
 
 version:
-  revision: "ae9b586f34a8443573f82ef57c3bf914a908cbf7"
-  channel: "stable"
+  revision: "6a06546f5753d1f8f8e30b7d59e3a8a376b5e0a9"
+  channel: "[user-branch]"
 
 project_type: app
 
@@ -13,14 +13,17 @@ project_type: app
 migration:
   platforms:
     - platform: root
-      create_revision: ae9b586f34a8443573f82ef57c3bf914a908cbf7
-      base_revision: ae9b586f34a8443573f82ef57c3bf914a908cbf7
+      create_revision: 6a06546f5753d1f8f8e30b7d59e3a8a376b5e0a9
+      base_revision: 6a06546f5753d1f8f8e30b7d59e3a8a376b5e0a9
     - platform: android
-      create_revision: ae9b586f34a8443573f82ef57c3bf914a908cbf7
-      base_revision: ae9b586f34a8443573f82ef57c3bf914a908cbf7
+      create_revision: 6a06546f5753d1f8f8e30b7d59e3a8a376b5e0a9
+      base_revision: 6a06546f5753d1f8f8e30b7d59e3a8a376b5e0a9
     - platform: ios
-      create_revision: ae9b586f34a8443573f82ef57c3bf914a908cbf7
-      base_revision: ae9b586f34a8443573f82ef57c3bf914a908cbf7
+      create_revision: 6a06546f5753d1f8f8e30b7d59e3a8a376b5e0a9
+      base_revision: 6a06546f5753d1f8f8e30b7d59e3a8a376b5e0a9
+    - platform: ohos
+      create_revision: 6a06546f5753d1f8f8e30b7d59e3a8a376b5e0a9
+      base_revision: 6a06546f5753d1f8f8e30b7d59e3a8a376b5e0a9
 
   # User provided section
 

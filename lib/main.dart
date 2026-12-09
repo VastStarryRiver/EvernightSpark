@@ -1,5 +1,5 @@
 import 'package:decimal/decimal.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'network/api_config.dart';
@@ -15,7 +15,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: '永夜星火',
+      title: 'evernightspark',
       theme: ThemeData(
         colorScheme: .fromSeed(seedColor: Colors.deepPurple),
       ),
@@ -283,7 +283,8 @@ class _MyHomePageState extends State<MyHomePage> {
                                     textStyle: keyStyle,
                                     minimumSize: Size.zero,
                                     padding: EdgeInsets.zero,
-                                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                                    tapTargetSize:
+                                        MaterialTapTargetSize.shrinkWrap,
                                   ),
                                   onPressed: () => _onKey(key),
                                   child: Text(key),
